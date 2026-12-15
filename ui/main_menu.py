@@ -8,7 +8,7 @@ class MainMenu:
     def create_main_menu(self):
         """create_main_menu créer le menu principal"""
 
-        # création du ccadre d'interface
+        # création du cadre d'interface
         DirectFrame(
             frameColor=(0.1, 0.1, 0.1, 1),
             frameSize=(-0.5, 0.5, -0.3, 0.3),   
@@ -21,6 +21,27 @@ class MainMenu:
             scale=0.08,
             pos=(-0.5, 0, 0),
             command=self.start_game
+        )
+        # création du bouton Paramètres
+        DirectButton(
+            text="PARAMÈTRES",
+            scale=0.08,
+            pos=(-0.5, 0, 0),
+            command=self.settings
+        )
+        # création du bouton Quitter
+        DirectButton(
+            text="QUITTER",
+            scale=0.08,
+            pos=(-0.5, 0, 0),
+            command=self.exit_game
+        )
+        # création du bouton Crédits
+        DirectButton(
+            text="CRÉDITS",
+            scale=0.08,
+            pos=(-0.5, 0, 0),
+            command=self.credits
         )
 
     def start_game(self):
