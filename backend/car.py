@@ -1,22 +1,41 @@
 
 class Car:
 
-    def __init__(self, name : int, speed : int, color : str):
+    def __init__(self, name : int, speed : int, color : str, car_type : str):
+        """
+        __init__ initialise la classe Car
+        
+        Args:
+            name (int): Le nom de la voiture
+            speed (int): La vitesse de la voiture
+            color (str): La couleur de la voiture
+            car_type (str): le lien vers le modèle 3d de la voiture
+        """
         self.name = name
         self.speed = speed
         self.color = color
+        self.car_type = car_type
 
-    def move(self):
-        print(f"{self.name} se déplace à {self.speed} km/h")
+    def move_forward(self):
+        pass
+
+    def move_backward(self):
+        pass
+
+    def move_left(self):
+        pass
+
+    def move_right(self):
+        pass
 
     def stop(self):
-        print(f"{self.name} s'arrête")
+        pass
 
     def turn(self, direction):
-        print(f"{self.name} tourne à {direction}")
+        pass
 
     def honk(self):
-        print(f"{self.name} fait le feu rouge")
+        pass
 
     def brake(self):
-        print(f"{self.name} freine")
+        pass

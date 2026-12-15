@@ -46,17 +46,17 @@ class MainMenu:
 
     def start_game(self):
         """start_game démarre le jeu"""
-        print("JOUER")
+        print("JOUER") #rediriger vers la page de selection de maps
 
     def settings(self):
         """settings affiche les paramètres du jeu"""
-        print("PARAMÈTRES")
+        print("PARAMÈTRES") #rediriger vers la page de paramètres
 
     def exit_game(self):
         """exit_game ferme le jeu"""
-        print("QUITTER")
+        print("QUITTER") #fermer le jeu
         sys.exit()
 
     def credits(self):
         """credits affiche les crédits du jeu"""
-        print("CRÉDITS")
+        print("CRÉDITS") #rediriger vers la page de crédits
