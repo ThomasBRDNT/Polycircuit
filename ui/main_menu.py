@@ -42,7 +42,7 @@ class MainMenu():
             command=self.exit_game
         )
         # création du bouton Crédits
-        self.credits = DirectButton(
+        self.credits_button = DirectButton(
             text="CRÉDITS",
             scale=0.08,
             pos=(-0.5, 0, -0.4),
@@ -60,7 +60,7 @@ class MainMenu():
         self.jouer.hide()
         self.parametres.hide()
         self.quitter.hide()
-        self.credits.hide()
+        self.credits_button.hide()
 
         GameLoader(self.game)
         
@@ -69,8 +69,9 @@ class MainMenu():
         print("PARAMÈTRES") #rediriger vers la page de paramètres
 
     def exit_game(self):
-        """exit_game ferme le jeu"""
-        print("QUITTER") #fermer le jeu
+        """
+        exit_game ferme le jeu
+        """
         sys.exit()
 
     def credits(self):

@@ -1,12 +1,12 @@
 
 class Car:
 
-    def __init__(self, name : int, speed : int, color : str, car_type : str):
+    def __init__(self, name : str, speed : int, color : str, car_type : str):
         """
         __init__ initialise la classe Car
         
         Args:
-            name (int): Le nom de la voiture
+            name (str): Le nom de la voiture
             speed (int): La vitesse de la voiture
             color (str): La couleur de la voiture
             car_type (str): le lien vers le modèle 3d de la voiture
