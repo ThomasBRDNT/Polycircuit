@@ -11,7 +11,7 @@ class MainMenu:
         # création du cadre d'interface
         DirectFrame(
             frameColor=(0.1, 0.1, 0.1, 1),
-            frameSize=(-0.5, 0.5, -0.3, 0.3),   
+            frameSize=(-1, 1, -1, 1),   
             pos=(0, 0, 0)
         )
     
@@ -19,7 +19,7 @@ class MainMenu:
         DirectButton(
             text="JOUER",
             scale=0.08,
-            pos=(-0.5, 0, 0),
+            pos=(-0.5, 0, 0.2),
             command=self.start_game
         )
         # création du bouton Paramètres
@@ -33,14 +33,14 @@ class MainMenu:
         DirectButton(
             text="QUITTER",
             scale=0.08,
-            pos=(-0.5, 0, 0),
+            pos=(-0.5, 0, -0.2),
             command=self.exit_game
         )
         # création du bouton Crédits
         DirectButton(
             text="CRÉDITS",
             scale=0.08,
-            pos=(-0.5, 0, 0),
+            pos=(-0.5, 0, -0.4),
             command=self.credits
         )
 
