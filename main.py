@@ -15,11 +15,11 @@ class Game(ShowBase):
         super().__init__()
         
         # création du menu principal
-        self.main_menu = MainMenu()
+        self.main_menu = MainMenu(self)
         self.main_menu.create_main_menu()
 
 
 
-
-game = Game()
-game.run()
+if __name__ == "__main__":
+    game = Game()
+    game.run()
