@@ -9,7 +9,7 @@ stockage:
 json
 
 Objectif:
-Modele de communication Pub/Sub (par evenements)
+Modele de communication Pub/Sub (par evenements) : panda3d messenger
 
 Documentation:
 

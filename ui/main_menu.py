@@ -4,11 +4,14 @@ from direct.gui.DirectGui import (
 )
 import sys
 
+from direct.showbase.DirectObject import DirectObject
+from direct.showbase.ShowBase import messenger
+
 from game_loader import GameLoader
 
-class MainMenu():
-    def __init__(self, game):
-        self.game = game
+class MainMenu(DirectObject):
+    def __init__(self):
+        self.accept("create_main_menu", self.create_main_menu)
 
     def create_main_menu(self):
         """create_main_menu créer le menu principal, les boutons et l'interface"""
@@ -48,6 +51,7 @@ class MainMenu():
             pos=(-0.5, 0, -0.4),
             command=self.credits
         )
+        print("main_menu chargé")
 
     def start_game(self):
         """
@@ -62,7 +66,7 @@ class MainMenu():
         self.quitter.hide()
         self.credits_button.hide()
 
-        GameLoader(self.game)
+        messenger.send("load_game")
         
     def settings(self):
         """settings affiche les paramètres du jeu"""

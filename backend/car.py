@@ -11,10 +11,10 @@ class Car:
             color (str): La couleur de la voiture
             car_type (str): le lien vers le modèle 3d de la voiture
         """
-        self.name = name
-        self.speed = speed
-        self.color = color
-        self.car_type = car_type
+        self.__name = name
+        self.__speed = speed
+        self.__color = color
+        self.__car_type = car_type
 
     def move_forward(self):
         pass
