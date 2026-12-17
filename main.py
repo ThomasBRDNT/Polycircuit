@@ -14,12 +14,12 @@ class Game(ShowBase):
     def __init__(self):
         """__init__ initialise la classe Game, chargement des différentes classes pour l'initialisation des evenements"""
         super().__init__()
+
         self.main_menu = MainMenu()
+        self.game_loader = GameLoader()
 
         # création du menu principal
         self.load_main_menu()
-        self.game_loader = GameLoader()
-        
 
     def load_main_menu(self):
         """envoi de l'evenement de chargement du menu principal"""
