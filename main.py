@@ -28,7 +28,8 @@ class Game(ShowBase):
         messenger.send("create_main_menu", [self.render2d])
 
     def on_escape(self):
-
+        """Lorsque on appuie sur echappe en cours de partie, on retourne au menu principal"""
+        
         messenger.send("show_main_menu")
 
 
