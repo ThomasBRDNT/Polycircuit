@@ -12,14 +12,14 @@ from game_loader import GameLoader
 class MainMenu(DirectObject):
     def __init__(self):
         self.accept("create_main_menu", self.create_main_menu)
-
-    def create_main_menu(self, coordleft : int, coordright : int, coordtop : int, coordbottom : int):
+    def create_main_menu(self, render2d):
         """create_main_menu créer le menu principal, les boutons et l'interface"""
 
         # création du cadre d'interface
         self.frame =DirectFrame(
+            parent=render2d,
             frameColor=(0.1, 0.1, 0.1, 1),
-            frameSize=(coordleft, coordright, coordbottom, coordtop),   
+            frameSize=(-1, 1, -1, 1), 
             pos=(0, 0, 0)
         )
     
@@ -52,6 +52,7 @@ class MainMenu(DirectObject):
             command=self.credits
         )
         print("main_menu chargé")
+    
 
     def start_game(self):
         """

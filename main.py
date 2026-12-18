@@ -24,7 +24,7 @@ class Game(ShowBase):
 
     def load_main_menu(self):
         """envoi de l'evenement de chargement du menu principal"""
-        messenger.send("create_main_menu", [self.a2dLeft, self.a2dpRight, self.a2dpTop, self.a2dBottom])
+        messenger.send("create_main_menu", [self.render2d])
 
 
 
