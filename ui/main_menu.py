@@ -7,18 +7,19 @@ import sys
 from direct.showbase.DirectObject import DirectObject
 from direct.showbase.ShowBase import messenger
 
+from game_loader import GameLoader
 
 class MainMenu(DirectObject):
     def __init__(self):
         self.accept("create_main_menu", self.create_main_menu)
 
-    def create_main_menu(self):
+    def create_main_menu(self, coordleft : int, coordright : int, coordtop : int, coordbottom : int):
         """create_main_menu créer le menu principal, les boutons et l'interface"""
 
         # création du cadre d'interface
         self.frame =DirectFrame(
             frameColor=(0.1, 0.1, 0.1, 1),
-            frameSize=(-1, 1, -1, 1),   
+            frameSize=(coordleft, coordright, coordbottom, coordtop),   
             pos=(0, 0, 0)
         )
     
@@ -59,14 +60,17 @@ class MainMenu(DirectObject):
         charge la classe GameLoader
         """
         print("JOUER") #rediriger vers la page de selection de maps
-        self.hide_main_menu()
+        self.frame.hide()
+        self.jouer.hide()
+        self.parametres.hide()
+        self.quitter.hide()
+        self.credits_button.hide()
+
         messenger.send("load_game")
         
     def settings(self):
         """settings affiche les paramètres du jeu"""
-        print("PARAMÈTRES") #debug
-        #rediriger vers la page de paramètres
-        messenger.send("load_settings")
+        print("PARAMÈTRES") #rediriger vers la page de paramètres
 
     def exit_game(self):
         """
@@ -77,12 +81,3 @@ class MainMenu(DirectObject):
     def credits(self):
         """credits affiche les crédits du jeu"""
         print("CRÉDITS") #rediriger vers la page de crédits
-        messenger.send("load_credits")
-
-    def hide_main_menu(self):
-        """hide_main_menu cache l'interface principale"""
-        self.frame.hide()
-        self.jouer.hide()
-        self.parametres.hide()
-        self.quitter.hide()
-        self.credits_button.hide()
