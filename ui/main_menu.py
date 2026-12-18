@@ -60,14 +60,26 @@ class MainMenu(DirectObject):
         charge la classe GameLoader
         """
         print("JOUER") #rediriger vers la page de selection de maps
+        self.hide_main_menu()
+
+        messenger.send("load_game")
+        
+    def hide_main_menu(self):
+        """hide_main_menu cache l'interface principale"""
         self.frame.hide()
         self.jouer.hide()
         self.parametres.hide()
         self.quitter.hide()
         self.credits_button.hide()
 
-        messenger.send("load_game")
-        
+    def show_main_menu(self):
+        """show_main_menu affiche l'interface principale"""
+        self.frame.show()
+        self.jouer.show()
+        self.parametres.show()
+        self.quitter.show()
+        self.credits_button.show()
+
     def settings(self):
         """settings affiche les paramètres du jeu"""
         print("PARAMÈTRES") #rediriger vers la page de paramètres
