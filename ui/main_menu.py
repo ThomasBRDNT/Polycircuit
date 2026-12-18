@@ -1,13 +1,21 @@
 from direct.gui.DirectGui import (
     DirectButton,
-    DirectFrame
+    DirectFrame,
+    DirectLabel
 )
+from panda3d.core import TransparencyAttrib
+
 import sys
 
 from direct.showbase.DirectObject import DirectObject
 from direct.showbase.ShowBase import messenger
 
 from game_loader import GameLoader
+
+BG_IMG = "assets/ui/fondMainMenu.jpeg"
+LOGO_IMG = "assets/ui/logoPoly.png"
+BTN_MAIN_IMG = "assets/ui/mainButtonJouer.png"
+BTN_SECONDARY_IMG = "assets/ui/secondaryButton.png"
 
 class MainMenu(DirectObject):
     def __init__(self):
@@ -18,39 +26,67 @@ class MainMenu(DirectObject):
 
         # création du cadre d'interface
         self.frame =DirectFrame(
-            frameColor=(0.1, 0.1, 0.1, 1),
+            image=BG_IMG,
+            image_scale=(1.8, 1, 1),
+            frameColor=(0,0,0,0),
             frameSize=(coordleft, coordright, coordbottom, coordtop),   
             pos=(0, 0, 0)
         )
-    
+
+        self.title = DirectLabel(
+            parent=self.frame,
+            image=LOGO_IMG,
+            image_scale=(0.95, 1, 0.53),  
+            frameColor=(0, 0, 0, 0),
+            pos=(0, 0, 0.65),
+        )
+        self.title.setTransparency(TransparencyAttrib.MAlpha)
+
         # création du bouton Jouer
         self.jouer = DirectButton(
             text="JOUER",
             scale=0.08,
             pos=(-0.5, 0, 0.2),
-            command=self.start_game
+            command=self.start_game,
+            image=BTN_MAIN_IMG,
+            image_scale=(6.8, 1, 3.8),
+            frameSize=(-4.4, 4.4, -0.9, 0.9),
         )
+
         # création du bouton Paramètres
         self.parametres = DirectButton(
             text="PARAMÈTRES",
             scale=0.08,
             pos=(-0.5, 0, 0),
-            command=self.settings
+            command=self.settings,
+            image=BTN_SECONDARY_IMG,
+            image_scale=(6.8, 1, 3.8),
+            frameSize=(-4.4, 4.4, -0.9, 0.9),
         )
+
         # création du bouton Quitter
         self.quitter = DirectButton(
             text="QUITTER",
             scale=0.08,
             pos=(-0.5, 0, -0.2),
-            command=self.exit_game
+            command=self.exit_game,
+            image=BTN_SECONDARY_IMG,
+            image_scale=(6.8, 1, 3.8),
+            frameSize=(-4.4, 4.4, -0.9, 0.9),
         )
+
         # création du bouton Crédits
         self.credits_button = DirectButton(
             text="CRÉDITS",
             scale=0.08,
             pos=(-0.5, 0, -0.4),
-            command=self.credits
+            command=self.credits,
+            image=BTN_SECONDARY_IMG,
+            image_scale=(6.8, 1, 3.8),
+            frameSize=(-4.4, 4.4, -0.9, 0.9),
         )
+        for btn in (self.jouer, self.parametres, self.quitter, self.credits_button):
+            btn.setTransparency(TransparencyAttrib.MAlpha)
         print("main_menu chargé")
 
     def start_game(self):
