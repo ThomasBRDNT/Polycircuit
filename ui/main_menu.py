@@ -20,6 +20,7 @@ BTN_SECONDARY_IMG = "assets/ui/secondaryButton.png"
 class MainMenu(DirectObject):
     def __init__(self):
         self.accept("create_main_menu", self.create_main_menu)
+        self.accept("show_main_menu", self.show_main_menu)
     def create_main_menu(self, render2d):
         """create_main_menu créer le menu principal, les boutons et l'interface"""
 
@@ -27,7 +28,7 @@ class MainMenu(DirectObject):
         self.frame =DirectFrame(
             parent=render2d,
             image=BG_IMG,
-            image_scale=(1.8, 1, 1),
+            image_scale=(1, 1, 1),
             frameColor=(0,0,0,0),
             frameSize=(-1, 1, -1, 1),
             pos=(0, 0, 0)
@@ -64,27 +65,28 @@ class MainMenu(DirectObject):
             frameSize=(-4.4, 4.4, -0.9, 0.9),
         )
 
+         # création du bouton Crédits
+        self.credits_button = DirectButton(
+            text="CRÉDITS",
+            scale=0.08,
+            pos=(-0.5, 0, -0.2),
+            command=self.credits,
+            image=BTN_SECONDARY_IMG,
+            image_scale=(6.8, 1, 3.8),
+            frameSize=(-4.4, 4.4, -0.9, 0.9),
+        )
+
         # création du bouton Quitter
         self.quitter = DirectButton(
             text="QUITTER",
             scale=0.08,
-            pos=(-0.5, 0, -0.2),
+            pos=(-0.5, 0, -0.4),
             command=self.exit_game,
             image=BTN_SECONDARY_IMG,
             image_scale=(6.8, 1, 3.8),
             frameSize=(-4.4, 4.4, -0.9, 0.9),
         )
 
-        # création du bouton Crédits
-        self.credits_button = DirectButton(
-            text="CRÉDITS",
-            scale=0.08,
-            pos=(-0.5, 0, -0.4),
-            command=self.credits,
-            image=BTN_SECONDARY_IMG,
-            image_scale=(6.8, 1, 3.8),
-            frameSize=(-4.4, 4.4, -0.9, 0.9),
-        )
         for btn in (self.jouer, self.parametres, self.quitter, self.credits_button):
             btn["frameColor"]=(0,0,0,0)
             btn["relief"]=None
@@ -100,7 +102,7 @@ class MainMenu(DirectObject):
         """
         print("JOUER") #rediriger vers la page de selection de maps
         self.hide_main_menu()
-
+        self.etat_partie = 2 #Etat de la partie à 2 = en cours ( 1 =pause et 0 = Pas en partie)
         messenger.send("load_game")
         
     def hide_main_menu(self):
@@ -108,27 +110,30 @@ class MainMenu(DirectObject):
         self.frame.hide()
         self.jouer.hide()
         self.parametres.hide()
-        self.quitter.hide()
         self.credits_button.hide()
+        self.quitter.hide()
 
     def show_main_menu(self):
         """show_main_menu affiche l'interface principale"""
-        self.frame.show()
-        self.jouer.show()
-        self.parametres.show()
-        self.quitter.show()
-        self.credits_button.show()
+        if self.etat_partie == 2 :
+            self.etat_partie = 1
+            self.frame.show()
+            self.jouer.show()
+            self.parametres.show()
+            self.credits_button.show()
+            self.quitter.show()
 
     def settings(self):
         """settings affiche les paramètres du jeu"""
         print("PARAMÈTRES") #rediriger vers la page de paramètres
+
+
+    def credits(self):
+        """credits affiche les crédits du jeu"""
+        print("CRÉDITS") #rediriger vers la page de crédits
 
     def exit_game(self):
         """
         exit_game ferme le jeu
         """
         sys.exit()
-
-    def credits(self):
-        """credits affiche les crédits du jeu"""
-        print("CRÉDITS") #rediriger vers la page de crédits

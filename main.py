@@ -15,7 +15,8 @@ class Game(ShowBase):
         """__init__ initialise la classe Game, chargement des différentes classes pour l'initialisation des evenements"""
         super().__init__()
         
-
+        
+        self.accept("escape", self.on_escape)
         self.main_menu = MainMenu()
         self.game_loader = GameLoader()
 
@@ -26,6 +27,9 @@ class Game(ShowBase):
         """envoi de l'evenement de chargement du menu principal"""
         messenger.send("create_main_menu", [self.render2d])
 
+    def on_escape(self):
+
+        messenger.send("show_main_menu")
 
 
 if __name__ == "__main__":
