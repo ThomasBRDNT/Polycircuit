@@ -86,6 +86,8 @@ class MainMenu(DirectObject):
             frameSize=(-4.4, 4.4, -0.9, 0.9),
         )
         for btn in (self.jouer, self.parametres, self.quitter, self.credits_button):
+            btn["frameColor"]=(0,0,0,0)
+            btn["relief"]=None
             btn.setTransparency(TransparencyAttrib.MAlpha)
         print("main_menu chargé")
 
