@@ -14,6 +14,7 @@ class Game(ShowBase):
     def __init__(self):
         """__init__ initialise la classe Game, chargement des différentes classes pour l'initialisation des evenements"""
         super().__init__()
+        
 
         self.main_menu = MainMenu()
         self.game_loader = GameLoader()
@@ -23,7 +24,7 @@ class Game(ShowBase):
 
     def load_main_menu(self):
         """envoi de l'evenement de chargement du menu principal"""
-        messenger.send("create_main_menu")
+        messenger.send("create_main_menu", [self.a2dLeft, self.a2dpRight, self.a2dpTop, self.a2dBottom])
 
 
 
