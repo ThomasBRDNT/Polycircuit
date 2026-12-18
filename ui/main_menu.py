@@ -7,7 +7,6 @@ import sys
 from direct.showbase.DirectObject import DirectObject
 from direct.showbase.ShowBase import messenger
 
-from game_loader import GameLoader
 
 class MainMenu(DirectObject):
     def __init__(self):
@@ -60,17 +59,14 @@ class MainMenu(DirectObject):
         charge la classe GameLoader
         """
         print("JOUER") #rediriger vers la page de selection de maps
-        self.frame.hide()
-        self.jouer.hide()
-        self.parametres.hide()
-        self.quitter.hide()
-        self.credits_button.hide()
-
+        self.hide_main_menu()
         messenger.send("load_game")
         
     def settings(self):
         """settings affiche les paramètres du jeu"""
-        print("PARAMÈTRES") #rediriger vers la page de paramètres
+        print("PARAMÈTRES") #debug
+        #rediriger vers la page de paramètres
+        messenger.send("load_settings")
 
     def exit_game(self):
         """
@@ -81,3 +77,12 @@ class MainMenu(DirectObject):
     def credits(self):
         """credits affiche les crédits du jeu"""
         print("CRÉDITS") #rediriger vers la page de crédits
+        messenger.send("load_credits")
+
+    def hide_main_menu(self):
+        """hide_main_menu cache l'interface principale"""
+        self.frame.hide()
+        self.jouer.hide()
+        self.parametres.hide()
+        self.quitter.hide()
+        self.credits_button.hide()
