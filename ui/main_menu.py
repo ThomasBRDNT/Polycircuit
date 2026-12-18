@@ -20,16 +20,16 @@ BTN_SECONDARY_IMG = "assets/ui/secondaryButton.png"
 class MainMenu(DirectObject):
     def __init__(self):
         self.accept("create_main_menu", self.create_main_menu)
-
-    def create_main_menu(self, coordleft : int, coordright : int, coordtop : int, coordbottom : int):
+    def create_main_menu(self, render2d):
         """create_main_menu créer le menu principal, les boutons et l'interface"""
 
         # création du cadre d'interface
         self.frame =DirectFrame(
+            parent=render2d,
             image=BG_IMG,
             image_scale=(1.8, 1, 1),
             frameColor=(0,0,0,0),
-            frameSize=(coordleft, coordright, coordbottom, coordtop),   
+            frameSize=(coordleft, coordright, coordbottom, coordtop),
             pos=(0, 0, 0)
         )
 
@@ -90,6 +90,7 @@ class MainMenu(DirectObject):
             btn["relief"]=None
             btn.setTransparency(TransparencyAttrib.MAlpha)
         print("main_menu chargé")
+    
 
     def start_game(self):
         """
