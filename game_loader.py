@@ -16,7 +16,10 @@ class GameLoader(DirectObject):
     
     def load_car(self):
         # chargement de la voiture
-        self.car = base.loader.loadModel("./assets/cars/car_test/source/car_glb.glb")
-        self.car.reparentTo(base.render)
-        self.car.setScale(0.25, 0.25, 0.25)
-        self.car.setPos(-8, 42, 0)
+        self.car = Car("car_test", "red", "./assets/cars/car_test/source/car_glb.glb")
+
+        # placement de la voiture dans la scène
+        self.car_type = self.car.get_car_type()
+        self.car_type.reparentTo(base.render)
+        self.car_type.setScale(0.25, 0.25, 0.25)
+        self.car_type.setPos(-8, 42, 0)
